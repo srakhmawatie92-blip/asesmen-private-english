@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asesmen Digital Bahasa Inggris – SMK Kelas XI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .card-shadow { box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-20">
+
+  <!-- Sticky Mobile Header -->
+  <header class="sticky top-0 z-30 bg-blue-700 text-white shadow-md">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">Asesmen Bahasa Inggris</h1>
+        <p class="text-[11px] text-blue-100 truncate">SMK Kelas XI • 12 Pertemuan Les Privat</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="progressBadge" class="hidden sm:inline-block text-[11px] font-semibold bg-blue-800/80 px-2.5 py-1 rounded-full">0/12 Selesai</span>
+        <button id="toggleModeBtn" class="text-xs font-semibold bg-white text-blue-700 px-3 py-2 rounded-xl shadow-sm active:scale-95 transition">
+          Mode Guru
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-2xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto hide-scrollbar">
+      <button data-tab="assessment" class="tab-btn text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-blue-700 shrink-0 transition">
+        Asesmen
+      </button>
+      <button data-tab="recap" class="tab-btn text-xs font-semibold px-3.5 py-1.5 rounded-full bg-blue-600 text-white hover:bg-blue-500 shrink-0 transition">
+        Rekap Nilai
+      </button>
+      <button data-tab="rubric" class="tab-btn text-xs font-semibold px-3.5 py-1.5 rounded-full bg-blue-600 text-white hover:bg-blue-500 shrink-0 transition">
+        Rubrik
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- TAB 1: ASSESSMENT -->
+    <section id="tab-assessment" class="space-y-4">
+
+      <!-- Student Identity Card -->
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-blue-700">Identitas Siswa</h2>
+          <span class="text-[11px] text-slate-400">Tersimpan otomatis di HP</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+            <input type="text" id="studentName" placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kelas / Jurusan</label>
+            <input type="text" id="studentClass" placeholder="Contoh: XI TKJ 1" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tanggal</label>
+            <input type="date" id="assessmentDate" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Pilih Pertemuan (1–12)</label>
+            <select id="meetingSelect" class="w-full px-3 py-2 text-sm font-medium rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructions Card -->
+      <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 text-xs text-blue-900 space-y-1.5">
+        <p class="font-bold flex items-center gap-1.5">
+          <span>📌</span> Petunjuk Pengerjaan:
+        </p>
+        <ul class="list-disc pl-4 space-y-1 text-blue-800/90">
+          <li>Kerjakan <strong>10 soal Pilihan Ganda</strong> dan <strong>5 soal Uraian/Praktik</strong> sesuai materi pertemuan.</li>
+          <li>Untuk soal <strong>Listening</strong>, tekan tombol <em>Putar Audio</em> dan dengarkan baik-baik.</li>
+          <li>Untuk soal <strong>Speaking</strong>, gunakan tombol <em>Rekam Suara</em> langsung dari HP.</li>
+          <li>Tekan <strong>Simpan &amp; Hitung Nilai</strong> di bagian bawah untuk melihat skor otomatis dan umpan balik.</li>
+        </ul>
+      </div>
+
+      <!-- Dynamic Meeting Header -->
+      <div id="meetingHeader" class="bg-gradient-to-r from-slate-900 to-blue-900 text-white rounded-2xl p-4 card-shadow space-y-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Part A: Objective Questions -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-bold text-slate-800">Bagian A: Pilihan Ganda (10 Soal)</h3>
+          <span class="text-[11px] font-semibold text-slate-500">Skor maks: 60%</span>
+        </div>
+        <div id="mcqContainer" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Part B: Essay & Practice Questions -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-bold text-slate-800">Bagian B: Uraian &amp; Praktik (5 Soal)</h3>
+          <span class="text-[11px] font-semibold text-slate-500">Skor maks: 40%</span>
+        </div>
+        <div id="essayContainer" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 space-y-3">
+        <button id="submitBtn" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md transition">
+          Simpan &amp; Hitung Nilai Pertemuan Ini
+        </button>
+        <div id="resultBox" class="hidden rounded-xl p-4 border space-y-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: RECAP -->
+    <section id="tab-recap" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Rekap Nilai Otomatis (12 Pertemuan)</h2>
+            <p class="text-[11px] text-slate-500">Skala 0–100 • Siap ekspor ke Google Sheets / Excel</p>
+          </div>
+          <button id="exportCsvBtn" class="text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl shadow-sm shrink-0 transition">
+            Ekspor CSV
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <p class="text-[10px] font-semibold text-slate-500 uppercase">Pertemuan Selesai</p>
+            <p id="recapCount" class="text-lg font-extrabold text-blue-700 mt-0.5">0/12</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <p class="text-[10px] font-semibold text-slate-500 uppercase">Rata-rata PG</p>
+            <p id="recapAvgMcq" class="text-lg font-extrabold text-slate-800 mt-0.5">0</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <p class="text-[10px] font-semibold text-slate-500 uppercase">Nilai Akhir</p>
+            <p id="recapAvgTotal" class="text-lg font-extrabold text-emerald-600 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-2 font-semibold">P</th>
+                <th class="py-2 pr-2 font-semibold">Materi</th>
+                <th class="py-2 px-1 text-center font-semibold">PG</th>
+                <th class="py-2 px-1 text-center font-semibold">Praktik</th>
+                <th class="py-2 px-1 text-center font-semibold">Total</th>
+                <th class="py-2 pl-1 text-right font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody id="recapTableBody" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RUBRIC -->
+    <section id="tab-rubric" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 space-y-3">
+        <h2 class="text-sm font-bold text-slate-800">Rubrik Penilaian Speaking (Skala 1–4)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-[11px] border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-2 text-left font-bold">Aspek</th>
+                <th class="p-2 text-left font-bold">4 (Sangat Baik)</th>
+                <th class="p-2 text-left font-bold">3 (Baik)</th>
+                <th class="p-2 text-left font-bold">2 (Cukup)</th>
+                <th class="p-2 text-left font-bold">1 (Perlu Bimbingan)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="p-2 font-semibold">Vocabulary</td>
+                <td class="p-2">Beragam &amp; tepat</td>
+                <td class="p-2">Cukup tepat, sedikit ulangan</td>
+                <td class="p-2">Terbatas &amp; kurang tepat</td>
+                <td class="p-2">Sangat terbatas</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold">Grammar</td>
+                <td class="p-2">Tepat &amp; konsisten</td>
+                <td class="p-2">Sedikit salah, makna jelas</td>
+                <td class="p-2">Sering salah</td>
+                <td class="p-2">Sulit dipahami</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold">Pronunciation</td>
+                <td class="p-2">Sangat jelas</td>
+                <td class="p-2">Umumnya jelas</td>
+                <td class="p-2">Beberapa sulit dipahami</td>
+                <td class="p-2">Sering tidak jelas</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold">Fluency</td>
+                <td class="p-2">Lancar, jeda wajar</td>
+                <td class="p-2">Cukup lancar</td>
+                <td class="p-2">Sering terhenti</td>
+                <td class="p-2">Sangat sering terhenti</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 space-y-3">
+        <h2 class="text-sm font-bold text-slate-800">Rubrik Penilaian Writing (Skala 1–4)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-[11px] border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-2 text-left font-bold">Aspek</th>
+                <th class="p-2 text-left font-bold">4 (Sangat Baik)</th>
+                <th class="p-2 text-left font-bold">3 (Baik)</th>
+                <th class="p-2 text-left font-bold">2 (Cukup)</th>
+                <th class="p-2 text-left font-bold">1 (Perlu Bimbingan)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="p-2 font-semibold">Isi &amp; Kesesuaian</td>
+                <td class="p-2">Lengkap, relevan, jelas</td>
+                <td class="p-2">Relevan, sedikit kurang</td>
+                <td class="p-2">Sebagian sesuai</td>
+                <td class="p-2">Tidak sesuai</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold">Organisasi Teks</td>
+                <td class="p-2">Runtut &amp; padu</td>
+                <td class="p-2">Cukup runtut</td>
+                <td class="p-2">Kurang runtut</td>
+                <td class="p-2">Tidak tersusun</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold">Grammar</td>
+                <td class="p-2">Struktur tepat</td>
+                <td class="p-2">Sedikit salah kecil</td>
+                <td class="p-2">Cukup sering salah</td>
+                <td class="p-2">Mengganggu makna</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-semibold">Vocabulary &amp; Ejaan</td>
+                <td class="p-2">Tepat &amp; ejaan benar</td>
+                <td class="p-2">Sedikit salah ejaan</td>
+                <td class="p-2">Sering salah ejaan</td>
+                <td class="p-2">Sulit dipahami</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500">Kategori: <strong>86–100</strong> Sangat Baik | <strong>76–85</strong> Baik | <strong>60–75</strong> Cukup | <strong>&lt;60</strong> Perlu Bimbingan.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Message Toast (Replaces alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 text-center max-w-[90vw]"></div>
+
+  <!-- Teacher PIN Modal -->
+  <div id="pinModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-xs card-shadow space-y-3 border border-slate-100">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-800">Akses Mode Guru</h3>
+        <button id="closePinModal" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500">Masukkan PIN Guru untuk melihat kunci jawaban, transkrip audio, dan input nilai praktik.</p>
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="Masukkan PIN..." class="w-full px-3 py-2.5 text-sm text-center tracking-widest rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <p id="pinError" class="text-[11px] text-rose-600 font-medium hidden">PIN salah! Silakan coba lagi.</p>
+      <div class="flex gap-2 pt-1">
+        <button id="cancelPinBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition">Batal</button>
+        <button id="submitPinBtn" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // PIN keamanan untuk Mode Guru (silakan ganti sesuai keinginan)
+    const TEACHER_PIN = '1234';
+
+    // Data lengkap 12 pertemuan (masing-masing 10 PG + 5 Uraian/Praktik)
+    const MEETINGS = [
+      {
+        id: 1, week: 1, title: 'Introduction and Self-Introduction',
+        focus: 'Vocabulary, Grammar, Speaking, Listening',
+        audioText: 'Hello everyone! My name is Raka Pratama. I am sixteen years old and I am a student of SMK Negeri 1 majoring in Computer and Network Engineering. In my free time, I like repairing laptops and playing badminton. Nice to meet you all.',
+        mcq: [
+          { q: 'Which expression is used to introduce yourself formally?', opts: ['What is your name?', 'Let me introduce myself.', 'See you later.', 'Where do you live?'], ans: 1 },
+          { q: 'Raka says: "I am sixteen years old." What is he telling about?', opts: ['His hobby', 'His school', 'His age', 'His address'], ans: 2 },
+          { q: 'Choose the correct sentence.', opts: ['She live in Banyumas.', 'I lives in Banyumas.', 'He is a student.', 'They is my friends.'], ans: 2 },
+          { q: 'How do you respond to "Nice to meet you"?', opts: ['I am fine, thank you.', 'Nice to meet you, too.', 'Yes, I am.', 'See you tomorrow.'], ans: 1 },
+          { q: 'Based on the audio, what is Raka’s major?', opts: ['Accounting', 'Automotive', 'Computer and Network Engineering', 'Multimedia'], ans: 2 },
+          { q: 'Which word is a pronoun?', opts: ['Student', 'Repairing', 'They', 'School'], ans: 2 },
+          { q: '"My hobby ___ playing football."', opts: ['am', 'is', 'are', 'be'], ans: 1 },
+          { q: 'When introducing a friend, you say:', opts: ['This is my friend, Dini.', 'I am Dini.', 'Who are you?', 'Goodbye, Dini.'], ans: 0 },
+          { q: 'Based on the audio, what does Raka like doing in his free time?', opts: ['Cooking', 'Playing badminton', 'Singing', 'Swimming'], ans: 1 },
+          { q: 'Which closing is appropriate after a self-introduction?', opts: ['Sit down, please.', 'Thank you for your attention.', 'How old are you?', 'What time is it?'], ans: 1 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Complete: "Hello, my name ___ [nama kamu]. I study at ___ [nama sekolah]."' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: student / am / I / vocational / a / school / of' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio di atas. Sebutkan nama, umur, dan jurusan Raka!' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write a short paragraph (4–5 sentences) introducing yourself (name, age, major, hobby, dream).' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Rekam suaramu memperkenalkan diri dalam Bahasa Inggris selama 30–60 detik.' }
+        ]
+      },
+      {
+        id: 2, week: 1, title: 'Daily Activities and Simple Present Tense',
+        focus: 'Grammar, Vocabulary, Reading, Writing',
+        audioText: 'Every weekday, Sinta wakes up at five a.m. She prays, takes a bath, and has breakfast with her family. At six thirty, she goes to school by motorcycle. Her classes finish at three p.m.',
+        mcq: [
+          { q: 'Which tense is used for daily routines?', opts: ['Simple Past Tense', 'Simple Present Tense', 'Present Continuous', 'Future Tense'], ans: 1 },
+          { q: 'Sinta ___ up at 5 a.m. every day.', opts: ['wake', 'wakes', 'waking', 'woke'], ans: 1 },
+          { q: 'They ___ not go to school on Sunday.', opts: ['does', 'do', 'is', 'are'], ans: 1 },
+          { q: '___ your brother study every night?', opts: ['Do', 'Does', 'Is', 'Are'], ans: 1 },
+          { q: 'Based on the audio, how does Sinta go to school?', opts: ['By bus', 'By bicycle', 'By motorcycle', 'On foot'], ans: 2 },
+          { q: 'My father ___ coffee in the morning.', opts: ['drink', 'drinks', 'drinking', 'drank'], ans: 1 },
+          { q: 'Which time expression belongs to Simple Present?', opts: ['Yesterday', 'Last week', 'Every morning', 'Two days ago'], ans: 2 },
+          { q: '"I always brush my teeth." What does "always" mean?', opts: ['Jarang', 'Tidak pernah', 'Selalu', 'Kadang-kadang'], ans: 2 },
+          { q: 'Based on the audio, when do Sinta’s classes finish?', opts: ['1 p.m.', '2 p.m.', '3 p.m.', '4 p.m.'], ans: 2 },
+          { q: 'Choose the negative sentence correctly.', opts: ['She don’t like milk.', 'She doesn’t likes milk.', 'She doesn’t like milk.', 'She not like milk.'], ans: 2 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Change into negative: "He plays games every night." → He ___ ___ games every night.' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: breakfast / always / at / have / I / six / a.m.' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio di atas. Tuliskan 3 aktivitas yang dilakukan Sinta di pagi hari.' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write 5 sentences about your daily activities from morning to night.' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Ceritakan aktivitas harianmu dari bangun tidur sampai berangkat sekolah.' }
+        ]
+      },
+      {
+        id: 3, week: 1, title: 'Descriptive Text',
+        focus: 'Reading, Vocabulary, Writing, Speaking',
+        audioText: 'My school workshop is very spacious and clean. It has twelve modern computers, a projector, and air conditioning. The walls are painted light blue, which makes students feel comfortable while practicing.',
+        mcq: [
+          { q: 'What is the social function of a descriptive text?', opts: ['To retell past events', 'To describe a particular person, place, or thing', 'To tell how to make something', 'To amuse the readers'], ans: 1 },
+          { q: 'The generic structure of descriptive text is:', opts: ['Orientation – Events', 'Identification – Description', 'Goal – Steps', 'Issue – Arguments'], ans: 1 },
+          { q: 'Which tense is mostly used in descriptive text?', opts: ['Simple Present', 'Simple Past', 'Past Perfect', 'Future Continuous'], ans: 0 },
+          { q: 'Based on the audio, how is the workshop?', opts: ['Small and dirty', 'Spacious and clean', 'Dark and noisy', 'Old and broken'], ans: 1 },
+          { q: 'Which word is an adjective?', opts: ['Computer', 'Practice', 'Comfortable', 'Workshop'], ans: 2 },
+          { q: 'The synonym of "spacious" is:', opts: ['Narrow', 'Large', 'Tiny', 'Crowded'], ans: 1 },
+          { q: 'Based on the audio, what color are the walls?', opts: ['White', 'Light blue', 'Green', 'Yellow'], ans: 1 },
+          { q: '"My favorite teacher is kind and patient." This sentence describes:', opts: ['Personality', 'Age', 'Address', 'Daily routine'], ans: 0 },
+          { q: 'The opposite of "clean" is:', opts: ['Tidy', 'Neat', 'Dirty', 'Bright'], ans: 2 },
+          { q: 'How many computers are in the workshop (audio)?', opts: ['Ten', 'Eleven', 'Twelve', 'Twenty'], ans: 2 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Write 3 English adjectives to describe your school.' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: clean / is / classroom / My / and / bright' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Sebutkan fasilitas apa saja yang ada di bengkel/lab tersebut!' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write a short descriptive text (5 sentences) about your favorite room or tool at school.' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Deskripsikan seseorang yang kamu kagumi (fisik dan sifatnya) secara lisan.' }
+        ]
+      },
+      {
+        id: 4, week: 2, title: 'Recount Text and Simple Past Tense',
+        focus: 'Grammar, Reading, Writing, Speaking',
+        audioText: 'Last Saturday, my friends and I visited a car exhibition in Purwokerto. We went there by bus. We saw many electric cars and took lots of photos. It was an unforgettable experience.',
+        mcq: [
+          { q: 'What is the purpose of a recount text?', opts: ['To describe a place', 'To retell past experiences', 'To give instructions', 'To ask for opinions'], ans: 1 },
+          { q: 'What is the Verb 2 of "go"?', opts: ['Goed', 'Goes', 'Went', 'Gone'], ans: 2 },
+          { q: 'She ___ her homework yesterday.', opts: ['finish', 'finishes', 'finished', 'finishing'], ans: 2 },
+          { q: 'We ___ not attend the meeting last Monday.', opts: ['do', 'does', 'did', 'were'], ans: 2 },
+          { q: 'Based on the audio, where did they go last Saturday?', opts: ['To the beach', 'To a car exhibition', 'To the library', 'To Jakarta'], ans: 1 },
+          { q: 'The Verb 2 of "see" is:', opts: ['Seed', 'Saw', 'Seen', 'Seeing'], ans: 1 },
+          { q: 'Which time signal is used for Simple Past Tense?', opts: ['Tomorrow', 'Every day', 'Last night', 'Now'], ans: 2 },
+          { q: '"It ___ a great trip."', opts: ['is', 'are', 'was', 'were'], ans: 2 },
+          { q: 'Based on the audio, how did they feel about the experience?', opts: ['Bored', 'Sad', 'Unforgettable', 'Angry'], ans: 2 },
+          { q: 'The generic structure of recount text is:', opts: ['Identification – Description', 'Orientation – Events – Reorientation', 'Goal – Materials – Steps', 'Opening – Closing'], ans: 1 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Write the Verb 2 of: (1) buy = ___, (2) write = ___, (3) study = ___' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: yesterday / visited / grandmother / I / my' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Apa yang mereka lihat dan lakukan di pameran tersebut?' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write a short recount paragraph (5 sentences) about your last holiday or weekend.' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Ceritakan 1 pengalaman seru atau berkesan yang pernah kamu alami.' }
+        ]
+      },
+      {
+        id: 5, week: 2, title: 'Asking and Giving Opinions',
+        focus: 'Speaking, Listening, Vocabulary, Grammar',
+        audioText: 'A: What do you think about online learning? B: In my opinion, it is flexible and saves time. However, I feel that face-to-face practice is still better for vocational students.',
+        mcq: [
+          { q: 'Which sentence is asking for an opinion?', opts: ['In my opinion, it is good.', 'What do you think about this?', 'I think so.', 'I agree with you.'], ans: 1 },
+          { q: '"In my ___ , practicing English every day is important."', opts: ['think', 'opinion', 'believe', 'feel'], ans: 1 },
+          { q: 'Based on the audio, what is the advantage of online learning?', opts: ['It is expensive', 'It is flexible and saves time', 'It is hard', 'It is boring'], ans: 1 },
+          { q: 'Which phrase expresses giving an opinion?', opts: ['Do you have any idea?', 'I think that...', 'What is your view?', 'How do you feel?'], ans: 1 },
+          { q: 'A: "How do you feel about the new uniform?" B: "___"', opts: ['It looks smart and neat.', 'Yesterday morning.', 'Go straight ahead.', 'I am sixteen.'], ans: 0 },
+          { q: 'What does "viewpoint" mean?', opts: ['Pemandangan', 'Sudut pandang', 'Pertanyaan', 'Jawaban'], ans: 1 },
+          { q: 'Based on the audio, what is better for vocational students?', opts: ['Online learning', 'No classes', 'Face-to-face practice', 'Self-study only'], ans: 2 },
+          { q: 'Choose the polite way to ask for an opinion.', opts: ['Tell me now!', 'What is your opinion about...?', 'You must think...', 'Answer my question.'], ans: 1 },
+          { q: '"I personally believe ___ vocational skills are crucial."', opts: ['who', 'that', 'where', 'when'], ans: 1 },
+          { q: 'Which expression is NOT for giving opinion?', opts: ['In my view...', 'I reckon...', 'If you ask me...', 'Turn left at the corner.'], ans: 3 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Tuliskan 2 ungkapan untuk meminta pendapat (asking for opinion).' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: think / do / about / you / this / What / project / ?' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Tuliskan pendapat pembicara B tentang praktik tatap muka!' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Give your opinion in 3–4 sentences about using smartphones for studying.' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Rekam pendapatmu tentang jurusan SMK yang kamu pilih saat ini.' }
+        ]
+      },
+      {
+        id: 6, week: 2, title: 'Agreement and Disagreement',
+        focus: 'Speaking, Listening, Vocabulary, Grammar',
+        audioText: 'A: I think we should finish this group assignment today. B: I totally agree with you. If we finish it today, we can relax tomorrow. C: I am afraid I disagree. I have another task tonight.',
+        mcq: [
+          { q: '"I totally agree with you." expresses:', opts: ['Disagreement', 'Agreement', 'Apology', 'Gratitude'], ans: 1 },
+          { q: 'Which expression shows polite disagreement?', opts: ['You are wrong!', 'That is stupid.', 'I am afraid I disagree.', 'Shut up!'], ans: 2 },
+          { q: 'A: "Smoking should be banned in public places." B: "___, it harms everyone."', opts: ['I disagree', 'I couldn’t agree more', 'Not really', 'I don’t think so'], ans: 1 },
+          { q: 'Based on the audio, who disagrees with finishing today?', opts: ['Speaker A', 'Speaker B', 'Speaker C', 'No one'], ans: 2 },
+          { q: '"I see your point, but..." usually introduces:', opts: ['Total agreement', 'Partial disagreement', 'Introduction', 'Farewell'], ans: 1 },
+          { q: 'Which phrase means "Saya setuju"?', opts: ['I am with you.', 'I doubt it.', 'No way.', 'I refuse.'], ans: 0 },
+          { q: '"That is exactly what I think." means:', opts: ['Disagree', 'Agree', 'Ask', 'Order'], ans: 1 },
+          { q: 'Why does Speaker C disagree (audio)?', opts: ['C is sick', 'C has another task tonight', 'C hates the group', 'C wants to sleep'], ans: 1 },
+          { q: 'Which word is the opposite of "agree"?', opts: ['Accept', 'Support', 'Disagree', 'Understand'], ans: 2 },
+          { q: '"I don’t think so." is an expression of:', opts: ['Agreement', 'Disagreement', 'Greeting', 'Compliment'], ans: 1 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Complete: "I agree ___ your idea." (preposition)' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: point / but / I / disagree / see / your / I' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Siapa yang setuju dan apa alasannya?' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write a short dialogue (4 lines) between two students showing polite disagreement.' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Ucapkan 1 kalimat setuju dan 1 kalimat tidak setuju secara sopan tentang PR.' }
+        ]
+      },
+      {
+        id: 7, week: 3, title: 'Procedure Text',
+        focus: 'Reading, Vocabulary, Writing, Grammar',
+        audioText: 'How to charge a laptop safely. First, plug the charger into the power outlet. Second, connect the cable to your laptop port. Third, check the charging indicator light. Finally, unplug it when the battery reaches one hundred percent.',
+        mcq: [
+          { q: 'What is the purpose of a procedure text?', opts: ['To describe a person', 'To tell how to make or do something', 'To retell a story', 'To persuade readers'], ans: 1 },
+          { q: 'Procedure text mainly uses ___ sentences.', opts: ['Past tense', 'Imperative', 'Passive', 'Interrogative'], ans: 1 },
+          { q: 'Which word is a sequence connector?', opts: ['Because', 'First', 'Although', 'However'], ans: 1 },
+          { q: 'Based on the audio, what is the first step?', opts: ['Turn off the laptop', 'Plug the charger into the power outlet', 'Unplug the cable', 'Check the screen'], ans: 1 },
+          { q: '"___ the button to turn on the computer."', opts: ['Press', 'Pressed', 'Pressing', 'Presses'], ans: 0 },
+          { q: 'The generic structure of procedure text is:', opts: ['Goal – Materials – Steps', 'Orientation – Events', 'Title – Ending', 'Issue – Conclusion'], ans: 0 },
+          { q: 'What does "unplug" mean?', opts: ['Memasang', 'Mencabut', 'Menyalakan', 'Menekan'], ans: 1 },
+          { q: 'Based on the audio, when should you unplug the charger?', opts: ['At 50%', 'At 100%', 'Never', 'After 10 minutes'], ans: 1 },
+          { q: 'Which word is usually at the end of steps?', opts: ['First', 'Next', 'Then', 'Finally'], ans: 3 },
+          { q: 'Choose the correct imperative sentence.', opts: ['You are open the file.', 'Open the file carefully.', 'Opens the file.', 'Opened the file.'], ans: 1 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Tuliskan 4 kata penghubung urutan (sequence connectors) dalam Bahasa Inggris.' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: water / the / hot / into / Pour / cup' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Tuliskan langkah kedua dan ketiga secara singkat!' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write a simple procedure text (Goal + 4 Steps) about making instant noodles or tea.' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Jelaskan 3–4 langkah sederhana menyalakan dan mematikan HP/laptop dengan benar.' }
+        ]
+      },
+      {
+        id: 8, week: 3, title: 'Asking and Giving Directions',
+        focus: 'Speaking, Listening, Vocabulary, Reading',
+        audioText: 'Excuse me, could you tell me the way to the post office? Sure! Go straight along Jalan Sudirman. At the T-junction, turn right. The post office is on your left, next to the bank.',
+        mcq: [
+          { q: 'Which expression is used to ask for directions?', opts: ['Turn left here.', 'Could you tell me the way to...?', 'It is opposite the bank.', 'Go straight on.'], ans: 1 },
+          { q: '"Go straight ahead" means:', opts: ['Belok kiri', 'Jalan lurus ke depan', 'Putar balik', 'Berhenti'], ans: 1 },
+          { q: 'Based on the audio, where should you turn right?', opts: ['At the traffic light', 'At the T-junction', 'At the bridge', 'At the corner'], ans: 1 },
+          { q: 'What does "opposite" mean?', opts: ['Di sebelah', 'Di belakang', 'Di seberang', 'Di antara'], ans: 2 },
+          { q: 'The post office is ___ the bank (audio).', opts: ['behind', 'next to', 'far from', 'under'], ans: 1 },
+          { q: 'Which word means "perempatan"?', opts: ['T-junction', 'Crossroads / Intersection', 'Roundabout', 'Sidewalk'], ans: 1 },
+          { q: '"It is on your right." tells about:', opts: ['Time', 'Location/side', 'Price', 'Distance'], ans: 1 },
+          { q: 'A: "Thank you for your help." B: "___"', opts: ['Turn left.', 'You are welcome.', 'Go straight.', 'Excuse me.'], ans: 1 },
+          { q: 'What should you say to politely stop a stranger?', opts: ['Hey you!', 'Excuse me.', 'Listen!', 'Stop!'], ans: 1 },
+          { q: '"Between the library and the canteen" means:', opts: ['Di atas', 'Di antara', 'Di dalam', 'Di depan'], ans: 1 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Artikan ke Bahasa Inggris: (1) belok kiri = ___, (2) di seberang = ___' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: next / is / mosque / The / the / to / school' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Di mana posisi kantor pos menurut petunjuk tersebut?' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write simple directions (3–4 sentences) from your school gate to your classroom.' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Rekam suaramu memberi petunjuk arah dari rumahmu ke masjid/warung terdekat.' }
+        ]
+      },
+      {
+        id: 9, week: 3, title: 'Job Application Letter',
+        focus: 'Writing, Vocabulary, Reading, Grammar',
+        audioText: 'Dear Sir or Madam, I am writing to apply for the position of Junior Technician advertised on your website. I have strong skills in computer maintenance and troubleshooting. I look forward to hearing from you.',
+        mcq: [
+          { q: 'What is the purpose of a job application letter?', opts: ['To invite a friend', 'To apply for a job vacancy', 'To complain about a product', 'To tell a holiday'], ans: 1 },
+          { q: 'Which salutation is formal when you do not know the receiver’s name?', opts: ['Hi buddy,', 'Dear Sir or Madam,', 'Hello there,', 'Hey boss,'], ans: 1 },
+          { q: '"I am writing to ___ for the position of Technician."', opts: ['apply', 'play', 'buy', 'cook'], ans: 0 },
+          { q: 'Based on the audio, where was the job advertised?', opts: ['On TV', 'On the website', 'In a magazine', 'On the radio'], ans: 1 },
+          { q: 'What does "look forward to" mean?', opts: ['Melihat ke depan', 'Menantikan dengan senang', 'Melupakan', 'Menolak'], ans: 1 },
+          { q: 'Which closing is formal for a job application letter?', opts: ['Cheers,', 'Besties,', 'Yours sincerely,', 'See ya,'], ans: 2 },
+          { q: 'The word "enclose" in an application letter means:', opts: ['Melampirkan', 'Menutup pintu', 'Mengirim pesan', 'Menghapus'], ans: 0 },
+          { q: 'Based on the audio, what skills does the applicant have?', opts: ['Cooking', 'Computer maintenance', 'Painting', 'Driving'], ans: 1 },
+          { q: 'Which item is usually attached to an application letter?', opts: ['Diary', 'CV / Resume', 'Novel', 'Shopping list'], ans: 1 },
+          { q: 'What should be at the top of a formal application letter?', opts: ['Joke', 'Date and address', 'Emoji', 'Song lyrics'], ans: 1 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Complete: "I look forward to ___ from you soon." (hear/hearing)' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: apply / writing / to / am / I / for / job / this' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Posisi apa yang dilamar oleh penulis surat?' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write the opening paragraph (3 sentences) of a job application letter for a position related to your SMK major.' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Bacakan paragraf pembuka surat lamaran kerja yang telah kamu tulis.' }
+        ]
+      },
+      {
+        id: 10, week: 4, title: 'CV and Job Interview',
+        focus: 'Speaking, Listening, Vocabulary, Writing',
+        audioText: 'Interviewer: Tell me about yourself. Candidate: Good morning. I am a fresh graduate from vocational school. I am hardworking, adaptable, and able to work well in a team.',
+        mcq: [
+          { q: 'What does CV stand for?', opts: ['Computer Video', 'Curriculum Vitae', 'Career Value', 'Common View'], ans: 1 },
+          { q: 'Which information should be included in a CV?', opts: ['Favorite food', 'Education & skills', 'Secret password', 'Movie list'], ans: 1 },
+          { q: '"Hardworking and adaptable" describe:', opts: ['Strengths/qualities', 'Weaknesses', 'Hobbies', 'Addresses'], ans: 0 },
+          { q: 'Based on the audio, how does the candidate work with others?', opts: ['Prefers alone', 'Able to work well in a team', 'Often argues', 'Not sure'], ans: 1 },
+          { q: 'In a job interview, you should dress:', opts: ['Casually in shorts', 'Neatly and formally', 'In sports clothes', 'In pajamas'], ans: 1 },
+          { q: 'What does "fresh graduate" mean?', opts: ['Lulusan baru', 'Pekerja senior', 'Manajer', 'Pengangguran'], ans: 0 },
+          { q: 'Which question is commonly asked in an interview?', opts: ['What is your strength?', 'Do you like cartoons?', 'Where is the canteen?', 'What time is dinner?'], ans: 0 },
+          { q: 'Polite eye contact during an interview shows:', opts: ['Anger', 'Confidence and respect', 'Fear', 'Boredom'], ans: 1 },
+          { q: 'Which word means "pengalaman kerja"?', opts: ['Education', 'Work experience', 'Reference', 'Objective'], ans: 1 },
+          { q: 'How should you end an interview?', opts: ['Walk out silently', 'Thank the interviewer for the opportunity', 'Ask for money immediately', 'Look at your phone'], ans: 1 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Sebutkan 3 bagian penting yang wajib ada di dalam CV.' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: strength / My / is / teamwork / main / good' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Sebutkan 2 karakter positif pelamar tersebut!' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write a short answer to the interview question: "Why should we hire you?" (3 sentences).' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Jawab pertanyaan wawancara "Tell me about yourself and your strengths" secara lisan.' }
+        ]
+      },
+      {
+        id: 11, week: 4, title: 'Formal and Informal Conversation',
+        focus: 'Speaking, Listening, Vocabulary, Grammar',
+        audioText: 'Formal: Good afternoon, Sir. May I borrow your dictionary? Informal: Hey, Bro! Can I borrow your dictionary for a sec?',
+        mcq: [
+          { q: 'Which sentence is formal?', opts: ['Hey, what’s up?', 'Good morning, how may I help you?', 'Gimmi that pen.', 'See ya later!'], ans: 1 },
+          { q: 'Where do we usually use formal language?', opts: ['With close friends', 'In a job interview', 'Playing games', 'At home with siblings'], ans: 1 },
+          { q: 'Choose the informal equivalent of "Would you like some water?"', opts: ['Want some water?', 'Please drink water.', 'May I offer you water?', 'Excuse me.'], ans: 0 },
+          { q: 'Based on the audio, which word makes the second sentence informal?', opts: ['Dictionary', 'Borrow', 'Bro / for a sec', 'Good afternoon'], ans: 2 },
+          { q: '"May I ask you a question?" is more polite than:', opts: ['Could I ask you something?', 'Tell me now!', 'Excuse me, Sir.', 'Pardon me.'], ans: 1 },
+          { q: 'Which greeting is informal?', opts: ['Good evening, Madam.', 'How do you do?', 'Hi, Dini!', 'Dear Mr. Ahmad,'], ans: 2 },
+          { q: '"Pardon me?" is used to:', opts: ['Say goodbye', 'Ask someone to repeat politely', 'Give direction', 'Introduce someone'], ans: 1 },
+          { q: 'Formal closing for a conversation with a teacher:', opts: ['Bye-bye!', 'Later!', 'Thank you for your time, Sir.', 'Gotta go!'], ans: 2 },
+          { q: 'Informal language often uses:', opts: ['Contractions & slang', 'Long complex sentences', 'Official titles', 'Strict structure'], ans: 0 },
+          { q: '"I apologize for the delay." is:', opts: ['Informal', 'Formal', 'Slang', 'Rude'], ans: 1 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Ubah ke kalimat formal: "Give me the report!" → "___ I have the report, please?"' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: help / May / you / I / Sir / ?' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Tuliskan perbedaan ungkapan formal dan informal yang diucapkan!' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write 2 short dialogues: one formal (with a teacher) and one informal (with a friend).' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Praktikkan ucapan meminta izin keluar kelas secara formal (kepada guru).' }
+        ]
+      },
+      {
+        id: 12, week: 4, title: 'Review, Practice Test, and Evaluation',
+        focus: 'All Skills (Vocab, Grammar, Reading, Listening, Speaking, Writing)',
+        audioText: 'Congratulations on completing twelve lessons! You have learned introductions, tenses, texts, directions, and job interviews. Keep practicing every day because confidence comes from consistent effort.',
+        mcq: [
+          { q: 'She ___ to school by bus every morning. (Simple Present)', opts: ['go', 'goes', 'went', 'going'], ans: 1 },
+          { q: 'They ___ a great movie last night. (Simple Past)', opts: ['watch', 'watches', 'watched', 'watching'], ans: 2 },
+          { q: 'Which text tells how to do something step by step?', opts: ['Descriptive', 'Recount', 'Procedure', 'Narrative'], ans: 2 },
+          { q: '"In my opinion, teamwork is essential." expresses:', opts: ['Direction', 'Opinion', 'Instruction', 'Apology'], ans: 1 },
+          { q: '"I am afraid I disagree with you." expresses:', opts: ['Agreement', 'Disagreement', 'Greeting', 'Introduction'], ans: 1 },
+          { q: 'To ask for directions politely, you say:', opts: ['Where is it?!', 'Excuse me, could you tell me the way to...?', 'Go straight.', 'Turn left.'], ans: 1 },
+          { q: 'Which document summarizes your education and skills for a job?', opts: ['CV', 'Recount text', 'Procedure text', 'Agenda'], ans: 0 },
+          { q: 'Based on the audio, how many lessons have been completed?', opts: ['Ten', 'Eleven', 'Twelve', 'Fifteen'], ans: 2 },
+          { q: 'According to the audio, confidence comes from:', opts: ['Luck', 'Consistent effort', 'Sleeping', 'Money'], ans: 1 },
+          { q: '"Yours sincerely," is used at the end of:', opts: ['An informal chat', 'A formal letter', 'A shopping list', 'A poem'], ans: 1 }
+        ],
+        essays: [
+          { type: 'Short Answer', label: 'Isian Singkat', prompt: 'Tuliskan 1 materi yang paling kamu kuasai dan 1 materi yang masih sulit.' },
+          { type: 'Arrange', label: 'Menyusun Kalimat', prompt: 'Arrange: every / English / should / practice / day / We' },
+          { type: 'Listening', label: 'Listening (Audio)', prompt: 'Putar audio. Apa pesan motivasi yang disampaikan di akhir audio?' },
+          { type: 'Writing', label: 'Writing (Paragraf)', prompt: 'Write a short reflection (4–5 sentences) about what you learned during 12 meetings.' },
+          { type: 'Speaking', label: 'Speaking (Rekam Suara)', prompt: 'Rekam rangkuman singkat dalam Bahasa Inggris tentang target belajarmu ke depan.' }
+        ]
+      }
+    ];
+
+    // Application State (persisted to localStorage)
+    const STORAGE_KEY = 'smk11_english_assessment_v1';
+    let state = loadState();
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordingEssayIdx = null;
+    let audioUrls = {}; // temporary runtime URLs for recorded audio
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === 'object') return saved;
+      } catch (e) {}
+      return {
+        studentName: '',
+        studentClass: '',
+        assessmentDate: new Date().toISOString().split('T')[0],
+        currentMeeting: 1,
+        teacherMode: false,
+        answers: {}, // { meetingId: { mcq: {}, essays: {}, practiceScore: null, savedScore: { mcqScore, practiceScore, total } } }
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          ...state,
+          teacherMode: false // jangan simpan status Mode Guru agar selalu aman saat refresh
+        }));
+      } catch (e) {}
+    }
+
+    function getMeetingData(id) {
+      if (!state.answers[id]) {
+        state.answers[id] = { mcq: {}, essays: {}, practiceScore: 80, savedScore: null };
+      }
+      return state.answers[id];
+    }
+
+    // Toast notification helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2600);
+    }
+
+    // Populate meeting dropdown & student fields
+    function initSelectors() {
+      const select = document.getElementById('meetingSelect');
+      if (select) {
+        select.innerHTML = MEETINGS.map(m =>
+          `<option value="${m.id}">Pertemuan ${m.id}: ${m.title}</option>`
+        ).join('');
+        select.value = state.currentMeeting || 1;
+        select.addEventListener('change', (e) => {
+          state.currentMeeting = Number(e.target.value);
+          saveState();
+          renderMeeting();
+        });
+      }
+
+      const nameEl = document.getElementById('studentName');
+      const classEl = document.getElementById('studentClass');
+      const dateEl = document.getElementById('assessmentDate');
+
+      if (nameEl) {
+        nameEl.value = state.studentName || '';
+        nameEl.addEventListener('input', (e) => { state.studentName = e.target.value; saveState(); });
+      }
+      if (classEl) {
+        classEl.value = state.studentClass || '';
+        classEl.addEventListener('input', (e) => { state.studentClass = e.target.value; saveState(); });
+      }
+      if (dateEl) {
+        dateEl.value = state.assessmentDate || new Date().toISOString().split('T')[0];
+        dateEl.addEventListener('change', (e) => { state.assessmentDate = e.target.value; saveState(); });
+      }
+    }
+
+    // Web Speech API audio player for Listening
+    function playAudioText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser tidak mendukung pemutar audio otomatis.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+      showToast('Memutar audio listening...');
+    }
+
+    // Voice recorder for Speaking
+    async function toggleRecording(meetingId, essayIdx, btnEl, statusEl) {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        btnEl.textContent = '🎤 Rekam Suara';
+        btnEl.className = 'text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-xl transition';
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Browser/HP tidak mengizinkan perekaman suara.');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        recordingEssayIdx = `${meetingId}_${essayIdx}`;
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const url = URL.createObjectURL(blob);
+          audioUrls[recordingEssayIdx] = url;
+          stream.getTracks().forEach(t => t.stop());
+          if (statusEl) {
+            statusEl.innerHTML = `<audio controls src="${url}" class="w-full mt-2 h-9"></audio><p class="text-[11px] text-emerald-600 font-medium mt-1">Rekaman siap diputar!</p>`;
+          }
+          showToast('Rekaman suara berhasil disimpan sementara.');
+        };
+        mediaRecorder.start();
+        btnEl.textContent = '⏹ Stop Rekam';
+        btnEl.className = 'text-xs font-semibold bg-slate-800 text-white px-3 py-2 rounded-xl animate-pulse transition';
+        if (statusEl) statusEl.innerHTML = `<p class="text-[11px] text-rose-600 font-medium mt-1">Sedang merekam... bicaralah dengan jelas.</p>`;
+      } catch (err) {
+        showToast('Izin mikrofon ditolak. Aktifkan izin mikrofon di browser.');
+      }
+    }
+
+    // Render active meeting
+    function renderMeeting() {
+      const m = MEETINGS.find(item => item.id === Number(state.currentMeeting)) || MEETINGS[0];
+      const data = getMeetingData(m.id);
+
+      // Header
+      const header = document.getElementById('meetingHeader');
+      if (header) {
+        header.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] text-blue-200 font-semibold">
+            <span>Minggu ${m.week} • Pertemuan ${m.id}</span>
+            <span>60 Menit</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-extrabold leading-snug">${m.title}</h2>
+          <p class="text-[11px] text-blue-100">Aspek: ${m.focus}</p>
+          <div class="pt-2 flex flex-wrap gap-2 items-center">
+            <button id="playAudioBtn" class="text-xs font-bold bg-white text-blue-900 px-3 py-2 rounded-xl shadow-sm active:scale-95 transition">
+              🔊 Putar Audio Listening
+            </button>
+            <button id="stopAudioBtn" class="text-xs font-semibold bg-blue-800/80 text-white px-3 py-2 rounded-xl active:scale-95 transition">
+              ⏹ Stop
+            </button>
+          </div>
+          ${state.teacherMode ? `
+            <div class="mt-2 p-2.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-[11px] text-amber-100">
+              <strong class="text-amber-300">Transkrip Audio (Mode Guru):</strong> "${m.audioText}"
+            </div>
+          ` : ''}
+        `;
+        document.getElementById('playAudioBtn')?.addEventListener('click', () => playAudioText(m.audioText));
+        document.getElementById('stopAudioBtn')?.addEventListener('click', () => window.speechSynthesis?.cancel());
+      }
+
+      // MCQs
+      const mcqContainer = document.getElementById('mcqContainer');
+      if (mcqContainer) {
+        const letters = ['A', 'B', 'C', 'D'];
+        mcqContainer.innerHTML = m.mcq.map((item, idx) => {
+          const selected = data.mcq[idx];
+          return `
+            <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 space-y-2.5">
+              <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                <span class="text-blue-700 font-bold">${idx + 1}.</span> ${item.q}
+              </p>
+              <div class="space-y-1.5">
+                ${item.opts.map((opt, optIdx) => {
+                  const isChecked = selected === optIdx;
+                  const isKey = state.teacherMode && item.ans === optIdx;
+                  return `
+                    <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition text-xs sm:text-sm
+                      ${isChecked ? 'bg-blue-50 border-blue-500 text-blue-900 font-medium' : 'border-slate-200 hover:bg-slate-50'}
+                      ${isKey ? 'ring-2 ring-emerald-400 border-emerald-500 bg-emerald-50' : ''}">
+                      <input type="radio" name="mcq_${m.id}_${idx}" value="${optIdx}" ${isChecked ? 'checked' : ''} class="mt-0.5 accent-blue-600" />
+                      <span class="flex-1"><strong class="mr-1">${letters[optIdx]}.</strong>${opt} ${isKey ? '<span class="ml-1 text-[10px] font-bold text-emerald-700 bg-emerald-200/70 px-1.5 py-0.5 rounded">KUNCI</span>' : ''}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        mcqContainer.querySelectorAll('input[type="radio"]').forEach(radio => {
+          radio.addEventListener('change', (e) => {
+            const parts = e.target.name.split('_');
+            const qIdx = Number(parts[2]);
+            data.mcq[qIdx] = Number(e.target.value);
+            saveState();
+          });
+        });
+      }
+
+      // Essays / Practice
+      const essayContainer = document.getElementById('essayContainer');
+      if (essayContainer) {
+        essayContainer.innerHTML = m.essays.map((item, idx) => {
+          const val = data.essays[idx] || '';
+          const recKey = `${m.id}_${idx}`;
+          const recUrl = audioUrls[recKey];
+          return `
+            <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${item.label}</span>
+                <span class="text-[11px] font-semibold text-slate-400">Soal B${idx + 1}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-800">${item.prompt}</p>
+              ${item.type === 'Speaking' ? `
+                <div class="pt-1">
+                  <button type="button" data-rec-idx="${idx}" class="rec-btn text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-xl transition">
+                    🎤 Rekam Suara
+                  </button>
+                  <div id="recStatus_${idx}">
+                    ${recUrl ? `<audio controls src="${recUrl}" class="w-full mt-2 h-9"></audio><p class="text-[11px] text-emerald-600 font-medium mt-1">Rekaman siap diputar!</p>` : '<p class="text-[11px] text-slate-400 mt-1">Rekaman disimpan sementara di browser untuk diputar guru.</p>'}
+                  </div>
+                </div>
+              ` : `
+                <textarea data-essay-idx="${idx}" rows="${item.type === 'Writing' ? 4 : 2}" placeholder="Tulis jawabanmu di sini..." class="essay-input w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">${val}</textarea>
+              `}
+            </div>
+          `;
+        }).join('');
+
+        // Teacher practice score input
+        if (state.teacherMode) {
+          essayContainer.innerHTML += `
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
+              <p class="text-xs font-bold text-amber-900">Penilaian Praktik / Uraian (Mode Guru)</p>
+              <p class="text-[11px] text-amber-800">Masukkan skor rata-rata Bagian B (0–100) berdasarkan rubrik Speaking &amp; Writing.</p>
+              <input type="number" id="teacherPracticeScore" min="0" max="100" value="${data.practiceScore ?? 80}" class="w-32 px-3 py-2 text-sm font-bold rounded-xl border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+          `;
+          document.getElementById('teacherPracticeScore')?.addEventListener('input', (e) => {
+            const v = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+            data.practiceScore = v;
+            saveState();
+          });
+        }
+
+        essayContainer.querySelectorAll('.essay-input').forEach(ta => {
+          ta.addEventListener('input', (e) => {
+            data.essays[Number(e.target.dataset.essayIdx)] = e.target.value;
+            saveState();
+          });
+        });
+
+        essayContainer.querySelectorAll('.rec-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.recIdx);
+            const statusEl = document.getElementById(`recStatus_${idx}`);
+            toggleRecording(m.id, idx, btn, statusEl);
+          });
+        });
+      }
+
+      // Show saved result if any
+      const resultBox = document.getElementById('resultBox');
+      if (resultBox) {
+        if (data.savedScore) {
+          showResultBox(data.savedScore);
+        } else {
+          resultBox.classList.add('hidden');
+        }
+      }
+    }
+
+    function getFeedback(score) {
+      if (score >= 86) return { label: 'Sangat Baik', color: 'emerald', msg: 'Luar biasa! Pemahaman dan keterampilanmu sangat baik. Pertahankan!' };
+      if (score >= 76) return { label: 'Baik', color: 'blue', msg: 'Bagus! Tingkatkan lagi ketelitian grammar dan kosakatamu.' };
+      if (score >= 60) return { label: 'Cukup', color: 'amber', msg: 'Cukup baik, namun perlu latihan tambahan pada beberapa bagian.' };
+      return { label: 'Perlu Bimbingan', color: 'rose', msg: 'Jangan menyerah! Ulangi materi bersama tutor pada pertemuan berikutnya.' };
+    }
+
+    function showResultBox(scoreObj) {
+      const box = document.getElementById('resultBox');
+      if (!box) return;
+      const fb = getFeedback(scoreObj.total);
+      box.className = `rounded-xl p-4 border space-y-2 bg-${fb.color}-50 border-${fb.color}-200 text-${fb.color}-900`;
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase">Hasil Pertemuan ${state.currentMeeting}</span>
+          <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-white/80">${fb.label}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center py-1">
+          <div class="bg-white/70 rounded-lg p-2">
+            <p class="text-[10px] font-semibold opacity-75">Skor PG (60%)</p>
+            <p class="text-base font-extrabold">${scoreObj.mcqScore}</p>
+          </div>
+          <div class="bg-white/70 rounded-lg p-2">
+            <p class="text-[10px] font-semibold opacity-75">Praktik (40%)</p>
+            <p class="text-base font-extrabold">${scoreObj.practiceScore}</p>
+          </div>
+          <div class="bg-white/90 rounded-lg p-2">
+            <p class="text-[10px] font-semibold opacity-75">Nilai Akhir</p>
+            <p class="text-base font-extrabold">${scoreObj.total}</p>
+          </div>
+        </div>
+        <p class="text-xs leading-relaxed"><strong>Umpan balik:</strong> ${fb.msg}</p>
+      `;
+    }
+
+    function calculateAndSave() {
+      const m = MEETINGS.find(item => item.id === Number(state.currentMeeting)) || MEETINGS[0];
+      const data = getMeetingData(m.id);
+      let correct = 0;
+      m.mcq.forEach((item, idx) => {
+        if (data.mcq[idx] === item.ans) correct++;
+      });
+      const mcqScore = Math.round((correct / m.mcq.length) * 100);
+      const practiceScore = typeof data.practiceScore === 'number' ? data.practiceScore : 80;
+      const total = Math.round((mcqScore * 0.6) + (practiceScore * 0.4));
+
+      data.savedScore = { correct, mcqScore, practiceScore, total };
+      saveState();
+      showResultBox(data.savedScore);
+      renderRecap();
+      updateProgressBadge();
+      showToast(`Tersimpan! Nilai Pertemuan ${m.id}: ${total}`);
+    }
+
+    function updateProgressBadge() {
+      const badge = document.getElementById('progressBadge');
+      const done = MEETINGS.filter(m => state.answers[m.id]?.savedScore).length;
+      if (badge) badge.textContent = `${done}/12 Selesai`;
+    }
+
+    function renderRecap() {
+      const tbody = document.getElementById('recapTableBody');
+      if (!tbody) return;
+      let done = 0, sumMcq = 0, sumTotal = 0;
+      tbody.innerHTML = MEETINGS.map(m => {
+        const s = state.answers[m.id]?.savedScore;
+        if (s) { done++; sumMcq += s.mcqScore; sumTotal += s.total; }
+        const status = s ? getFeedback(s.total).label : 'Belum';
+        return `
+          <tr>
+            <td class="py-2 pr-2 font-bold text-slate-700">${m.id}</td>
+            <td class="py-2 pr-2 text-slate-700">${m.title}</td>
+            <td class="py-2 px-1 text-center font-medium">${s ? s.mcqScore : '-'}</td>
+            <td class="py-2 px-1 text-center font-medium">${s ? s.practiceScore : '-'}</td>
+            <td class="py-2 px-1 text-center font-bold text-blue-700">${s ? s.total : '-'}</td>
+            <td class="py-2 pl-1 text-right text-[10px] font-semibold ${s ? 'text-emerald-700' : 'text-slate-400'}">${status}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('recapCount').textContent = `${done}/12`;
+      document.getElementById('recapAvgMcq').textContent = done ? Math.round(sumMcq / done) : 0;
+      document.getElementById('recapAvgTotal').textContent = done ? Math.round(sumTotal / done) : 0;
+    }
+
+    function exportCsv() {
+      const rows = [['Nama', 'Kelas', 'Tanggal', 'Pertemuan', 'Materi', 'Skor PG', 'Skor Praktik', 'Nilai Akhir', 'Kategori']];
+      MEETINGS.forEach(m => {
+        const s = state.answers[m.id]?.savedScore;
+        rows.push([
+          state.studentName || '-',
+          state.studentClass || '-',
+          state.assessmentDate || '-',
+          m.id,
+          `"${m.title}"`,
+          s ? s.mcqScore : '',
+          s ? s.practiceScore : '',
+          s ? s.total : '',
+          s ? getFeedback(s.total).label : 'Belum'
+        ]);
+      });
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Rekap_Nilai_Bahasa_Inggris_${(state.studentName || 'Siswa').replace(/\s+/g, '_')}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh!');
+    }
+
+    // Teacher Mode (protected with PIN)
+    function setTeacherMode(enabled) {
+      const btn = document.getElementById('toggleModeBtn');
+      state.teacherMode = enabled;
+      if (btn) {
+        btn.textContent = enabled ? 'Mode Siswa' : 'Mode Guru';
+        btn.className = enabled
+          ? 'text-xs font-semibold bg-emerald-400 text-slate-900 px-3 py-2 rounded-xl shadow-sm active:scale-95 transition'
+          : 'text-xs font-semibold bg-white text-blue-700 px-3 py-2 rounded-xl shadow-sm active:scale-95 transition';
+      }
+      renderMeeting();
+      showToast(enabled ? 'Mode Guru aktif: Kunci jawaban & transkrip tampil' : 'Kembali ke Mode Siswa');
+    }
+
+    function openPinModal() {
+      const pinModal = document.getElementById('pinModal');
+      const pinInput = document.getElementById('pinInput');
+      const pinError = document.getElementById('pinError');
+      if (!pinModal || !pinInput || !pinError) return;
+      pinInput.value = '';
+      pinError.classList.add('hidden');
+      pinModal.classList.remove('hidden');
+      pinModal.classList.add('flex');
+      setTimeout(() => pinInput.focus(), 100);
+    }
+
+    function closePinModal() {
+      const pinModal = document.getElementById('pinModal');
+      if (!pinModal) return;
+      pinModal.classList.add('hidden');
+      pinModal.classList.remove('flex');
+    }
+
+    function initAppEvents() {
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.className = 'tab-btn text-xs font-semibold px-3.5 py-1.5 rounded-full bg-blue-600 text-white hover:bg-blue-500 shrink-0 transition';
+          });
+          btn.className = 'tab-btn text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-blue-700 shrink-0 transition';
+          ['assessment', 'recap', 'rubric'].forEach(t => {
+            const el = document.getElementById(`tab-${t}`);
+            if (el) el.classList.toggle('hidden', t !== target);
+          });
+        });
+      });
+
+      document.getElementById('submitBtn')?.addEventListener('click', calculateAndSave);
+      document.getElementById('exportCsvBtn')?.addEventListener('click', exportCsv);
+
+      // PIN Modal & Teacher Mode
+      const toggleModeBtn = document.getElementById('toggleModeBtn');
+      const submitPinBtn = document.getElementById('submitPinBtn');
+      const cancelPinBtn = document.getElementById('cancelPinBtn');
+      const closePinModalBtn = document.getElementById('closePinModal');
+      const pinInput = document.getElementById('pinInput');
+      const pinError = document.getElementById('pinError');
+
+      if (toggleModeBtn) {
+        toggleModeBtn.addEventListener('click', () => {
+          if (state.teacherMode) {
+            setTeacherMode(false);
+          } else {
+            openPinModal();
+          }
+        });
+      }
+
+      if (submitPinBtn) {
+        submitPinBtn.addEventListener('click', () => {
+          if (!pinInput || !pinError) return;
+          if (pinInput.value === TEACHER_PIN) {
+            closePinModal();
+            setTeacherMode(true);
+          } else {
+            pinError.classList.remove('hidden');
+            pinInput.select();
+          }
+        });
+      }
+
+      if (pinInput) {
+        pinInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && submitPinBtn) submitPinBtn.click();
+        });
+      }
+
+      if (cancelPinBtn) cancelPinBtn.addEventListener('click', closePinModal);
+      if (closePinModalBtn) closePinModalBtn.addEventListener('click', closePinModal);
+    }
+
+    function bootApp() {
+      initSelectors();
+      initAppEvents();
+      renderMeeting();
+      renderRecap();
+      updateProgressBadge();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
